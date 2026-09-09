@@ -1,0 +1,14 @@
+export type PartId = 'fins'|'cephalic'|'mouth'|'gills'|'skin'|'tail';
+export const anatomy:{id:PartId;title:string;subtitle:string;description:string;fact:string;anchor:[number,number,number];view:'dorsal'|'ventral'|'front'}[]=[
+ {id:'fins',title:'Pectoral fins',subtitle:'Flight beneath the surface',description:'Broad pectoral fins merge into the body to form a wing-like disc. A travelling wave passes along each flexible fin, generating the lift and thrust that carry the manta through the water.',fact:'Movement · Oscillatory swimming',anchor:[2.0,.10,.27],view:'dorsal'},
+ {id:'cephalic',title:'Cephalic fins',subtitle:'A remarkable pair of funnels',description:'The two fins beside the mouth roll into spirals while the manta cruises. During feeding they unfurl, helping direct plankton-rich water into the mouth.',fact:'Feeding · Modified pectoral fins',anchor:[-.54,-.05,-1.62],view:'front'},
+ {id:'mouth',title:'Mouth & filter plates',subtitle:'Built to gather tiny prey',description:'The wide mouth faces forward. Inside, specialised filter plates separate food from flowing water. The dark opening in this exterior model shows the mouth; the microscopic filtering structures are not reconstructed.',fact:'Diet · Primarily zooplankton',anchor:[0,-.02,-1.43],view:'front'},
+ {id:'gills',title:'Gill slits',subtitle:'Five pairs. A continuous flow.',description:'Five pairs of gill slits open on the underside. Water passes across the respiratory surfaces, allowing oxygen uptake, before leaving through these openings. The gills and feeding filter plates have distinct roles.',fact:'Respiration · Ventral gill openings',anchor:[.42,-.16,-.36],view:'ventral'},
+ {id:'skin',title:'Skin & markings',subtitle:'An individual signature',description:'A dark dorsal surface contrasts with the pale underside. Giant mantas often have white shoulder patches with a pronounced boundary. Individual ventral spot patterns help researchers recognise returning animals.',fact:'Identification · Individual spot patterns',anchor:[.79,.15,-.8],view:'dorsal'},
+ {id:'tail',title:'Tail & dorsal fin',subtitle:'The trailing silhouette',description:'A slender tail extends behind the disc, with a small dorsal fin near its base. Propulsion comes primarily from the pectoral fins. Giant mantas may retain a reduced, encased spine near the tail base.',fact:'Form · Slender, whip-like tail',anchor:[.04,.1,2.5],view:'dorsal'}
+];
+export const sources=[
+ {name:'NOAA Fisheries',title:'Giant manta ray — species profile',url:'https://www.fisheries.noaa.gov/species/giant-manta-ray'},
+ {name:'Manta Trust',title:'Mobulid behavioural ecology',url:'https://www.mantatrust.org/mobulid-behavioural-ecology'},
+ {name:'Save Our Seas Foundation',title:'Manta rays — form and feeding',url:'https://saveourseas.com/worldofsharks/manta-rays'}
+];

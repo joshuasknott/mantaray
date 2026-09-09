@@ -1,0 +1,25 @@
+{
+  "name": "mantaray",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test:e2e": "playwright test",
+    "build:standalone": "tsc -b && node scripts/standalone.mjs"
+  },
+  "dependencies": {
+    "@fontsource/dm-sans": "^5.3.0",
+    "@fontsource/libre-caslon-display": "^5.3.0",
+    "lucide": "0.577.0",
+    "three": "0.186.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/three": "0.183.1",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.1"
+  }
+}

@@ -1,3 +1,71 @@
 # Mantaray
 
-Interactive giant manta ray anatomy explorer.
+An interactive natural-history study of a giant manta ray, built with TypeScript, Three.js and Vite.
+
+The animal is the interface: rotate and zoom, click its anatomy, or press **Dissect** to separate the head, fins, body surfaces and tail. Click a structure to read about it and isolate it for inspection. **Reassemble** reverses the exploded view.
+
+## Run
+
+Requires Node.js 22.12+ (or a supported newer version).
+
+```sh
+npm ci
+npm run dev
+```
+
+```sh
+npm run build
+npm run preview
+```
+
+`dist/` can be served by any static host. No account, API key, backend, tracking, or paid dependency is required.
+
+## Interaction
+
+- Drag to rotate; wheel or pinch to zoom.
+- Click geometry or a hotspot to inspect a structure.
+- Dissect / Reassemble smoothly separates or reunites anatomical regions.
+- Isolate part hides other structures and frames the selection.
+- Other side rotates to the opposite surface.
+- Pause stops swimming; dissection holds the specimen still.
+- With the canvas focused, arrow keys rotate and + / − zoom.
+- Hotspots and all controls support keyboard navigation. Escape closes the selection.
+- The OS reduced-motion setting disables automatic swimming and camera transitions.
+
+## Anatomy and accuracy
+
+This is an original, reference-informed **educational reconstruction**, not a measured scan or veterinary atlas. The exterior includes terminal mouth, rolled cephalic fins, paired pectoral fins, five pairs of ventral gill slits, eyes, dorsal fin and tail. Individual markings vary.
+
+Dissection is an **exploded arrangement of anatomical regions**, not a simulation of surgical cuts. The cartilaginous framework is schematic. Internal organs, small skeletal elements and filter microstructures are not reconstructed. Skin partitions and offsets are presentation choices rather than natural detachable boundaries. The selected dimensions are illustrative.
+
+Sources:
+
+- [NOAA Fisheries — Giant manta ray](https://www.fisheries.noaa.gov/species/giant-manta-ray)
+- [Manta Trust — Mobulid behavioural ecology](https://www.mantatrust.org/mobulid-behavioural-ecology)
+- [Save Our Seas Foundation — Manta rays](https://saveourseas.com/worldofsharks/manta-rays)
+
+Interaction inspiration: [Elvis / @omarsar0's anatomy explorer demonstration](https://x.com/omarsar0/status/2097353640792985816). No assets or code were copied from that demonstration.
+
+## Architecture
+
+- `src/model.ts`: continuous surface geometry, anatomical structures, material generation, fin deformation and exploded component transforms.
+- `src/data.ts`: anatomy descriptions and reference links, independent of rendering.
+- `src/main.ts`: scene, camera transitions, selection, isolation, picking and accessible controls.
+- `src/style.css`: responsive minimal interface.
+
+For a future species, provide a model exposing the same component operations and its anatomy data. Keep species-specific geometry and motion in the model module.
+
+## Verification
+
+```sh
+npx playwright install chromium
+npm run test:e2e
+```
+
+The end-to-end suite checks dissection/reassembly, selection, isolation, keyboard controls, reduced motion and mobile layout. Build uses TypeScript strict mode.
+
+## Standalone version
+
+`npm run build:standalone` produces `standalone/Mantaray.html`, with scripts, textures and fonts embedded. Open that file directly in a modern browser. It requires no network connection for the model; reference links open their respective websites.
+
+The dermal texture is AI-generated artistic surface detail. See `src/assets/README.md` for provenance. Fonts are distributed under their upstream SIL Open Font License; dependencies retain their own licenses.
