@@ -1,8 +1,10 @@
-# Mantaray
+# ![Mantaray — Giant manta · Interactive anatomy](.github/readme-cover.svg)
 
-An interactive natural-history study of a giant manta ray, built with TypeScript, Three.js and Vite.
+Turn a giant manta ray over, zoom in and select a structure to see how it fits. **Dissect** separates the fins, head, surfaces and tail. **Reassemble** brings the animal back together.
 
-The animal is the interface: rotate and zoom, click its anatomy, or press **Dissect** to separate the head, fins, body surfaces and tail. Click a structure to read about it and isolate it for inspection. **Reassemble** reverses the exploded view.
+This browser study uses TypeScript, Three.js and Vite.
+
+[Run](#run) · [Interaction](#interaction) · [Anatomy and accuracy](#anatomy-and-accuracy) · [Standalone version](#standalone-version)
 
 ## Run
 
