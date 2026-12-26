@@ -24,6 +24,8 @@ npm run preview
 
 ## Interaction
 
+Choose **Guided tour** to follow water from the cephalic fins through the mouth to the gill slits. Drag or zoom at any stop. Use **Back** and **Next**, or the left and right arrows with a tour button focused. **Finish**, **Exit tour** and Escape return to your previous camera, selection and playback state.
+
 - Drag to rotate; wheel or pinch to zoom.
 - Click geometry or a hotspot to inspect a structure.
 - Dissect / Reassemble smoothly separates or reunites anatomical regions.
@@ -60,11 +62,13 @@ For a future species, provide a model exposing the same component operations and
 ## Verification
 
 ```sh
+npm run build
+npm run build:standalone
 npx playwright install chromium
 npm run test:e2e
 ```
 
-The end-to-end suite checks dissection/reassembly, selection, isolation, keyboard controls, reduced motion and mobile layout. Build uses TypeScript strict mode.
+The end-to-end suite checks dissection/reassembly, selection, isolation, keyboard controls, reduced motion and mobile layout. It also checks tour navigation, camera restoration and the standalone HTML loaded offline. Build uses TypeScript strict mode.
 
 ## Standalone version
 
